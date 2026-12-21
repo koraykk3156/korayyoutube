@@ -26,10 +26,12 @@ kıyaslamak için kullan.
 
 ## Yazmadan önce
 
-1. Varsa `~/.claude/youtube/voice.md` dosyasını oku. Bu, kullanıcının ses profili: kamerada nasıl
-   konuştuğu, asla kullanmadığı kelimeler, kime konuştuğu, neyi iddia etmeyeceği, izleyiciye "sen"
-   mi "siz" mi dediği. Dosya yoksa kullanıcıdan **kendi videolarından üçünü** iste, onları oku ya
-   da yazıya dök, üslubu çıkar ve dosyayı yaz. Yanlış üslupta yazılmış bir senaryo hiç senaryo
+1. Kullanıcının `voice.md` dosyasını bul ve oku: Claude Code'da `~/.claude/youtube/voice.md`,
+   Claude.ai'de sohbete ya da projeye eklenmiş `voice.md`. Bu, kullanıcının ses profili: kamerada
+   nasıl konuştuğu, asla kullanmadığı kelimeler, kime konuştuğu, neyi iddia etmeyeceği, izleyiciye
+   "sen" mi "siz" mi dediği. Dosya yoksa kullanıcıdan **kendi videolarından üçünü** iste, onları
+   oku ya da yazıya dök, üslubu çıkar ve dosyayı yaz. Claude Code'da onu o konuma kaydet;
+   Claude.ai'de kullanıcıya ver ve projesine eklemesini söyle, böylece sonraki sohbetler de okur. Yanlış üslupta yazılmış bir senaryo hiç senaryo
    olmamasından kötüdür, çünkü kullanıcı onu yüksek sesle okumak zorunda.
 2. Asla bir sayı, sonuç ya da kaynak uydurma. Bir rakam metni güçlendirecekse ve elinde yoksa,
    kullanıcıdan iste ya da cümleyi rakamsız yaz.

@@ -20,9 +20,14 @@ against each formula's "match_tr" patterns.
 import json, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "yt-script"))
+# Shared files are looked up next to this script first (a standalone Claude.ai bundle carries
+# its own copies), then in the sibling skill folder (the repository layout).
+sys.path.insert(0, HERE)
+sys.path.append(os.path.join(HERE, "..", "yt-script"))
 import lang  # noqa: E402
-FORMULAS = json.load(open(os.path.join(HERE, "..", "yt-script", "hooks.json")))["hooks"]
+_HOOKS = os.path.join(HERE, "hooks.json")
+if not os.path.exists(_HOOKS): _HOOKS = os.path.join(HERE, "..", "yt-script", "hooks.json")
+FORMULAS = json.load(open(_HOOKS))["hooks"]
 
 def classify(title):
     scored = []

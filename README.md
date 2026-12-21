@@ -42,9 +42,33 @@ Ya da eklenti olarak:
 ```
 
 Genel değil de projeye özel kurmak için aynı klasörleri deponuzun `.claude/skills/` klasörüne
-kopyalayın. Claude Code hiç yok mu? Herhangi bir `SKILL.md` dosyasını bir sohbetin en başına
-yapıştırın, bir mod olarak çalışır. Altı Python aracını kaybedersiniz; bu, `/yt-script`,
-`/yt-retention` ve `/yt-edit` için işin büyük kısmı demek, ama geri kalanı çalışır.
+kopyalayın.
+
+### Claude.ai'de (web, masaüstü ve mobil uygulama)
+
+Claude.ai skill'leri tek tek ZIP olarak yükler. Her skill için, ihtiyaç duyduğu ortak dosyaları kendi
+içinde taşıyan hazır bir ZIP [`dist/claude-ai/`](dist/claude-ai/) klasöründe:
+
+1. Claude.ai ayarlarında kod çalıştırmanın (code execution) açık olduğundan emin olun. Python
+   araçları onunla çalışır.
+2. Ayarlardaki Skills bölümünden her ZIP'i ayrı ayrı yükleyin. On birinin hepsini yüklemeniz
+   gerekmez; yalnızca kullanacaklarınızı seçebilirsiniz.
+3. `voice.md` dosyanızı doldurup bir Claude.ai projesine ekleyin ve YouTube sohbetlerinizi o projede
+   açın. Skill'ler onu orada arar.
+
+Depoda bir skill'i değiştirirseniz ZIP'leri yeniden üretin:
+
+```bash
+python3 scripts/build_claude_ai.py
+```
+
+Betik ortak dosyaları (`lang.py`, `hooks.json`, `deadair.py`, `hookscore.py`, `title.py`) gereken her
+ZIP'e kopyalar ve SKILL.md içindeki `../yt-*/` yollarını yerel kopyaya çevirir. Kaynak tek kopya
+olarak `skills/` altında kalır.
+
+Skill yükleyemiyor musunuz? Herhangi bir `SKILL.md` dosyasını bir sohbetin en başına yapıştırın, bir
+mod olarak çalışır. Altı Python aracını kaybedersiniz; bu, `/yt-script`, `/yt-retention` ve
+`/yt-edit` için işin büyük kısmı demek, ama geri kalanı çalışır.
 
 Sonra on dakikanızı [`templates/voice.md`](templates/voice.md) dosyasına ayırın. Onu
 `~/.claude/youtube/voice.md` konumuna kopyalayıp doldurun ya da Claude'a kendi videolarınızdan üçünü

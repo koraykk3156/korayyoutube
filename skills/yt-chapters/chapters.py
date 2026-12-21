@@ -19,8 +19,11 @@ titles keep their Turkish letters.
 """
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "yt-edit"))
-sys.path.insert(0, os.path.join(HERE, "..", "yt-script"))
+# Shared files are looked up next to this script first (a standalone Claude.ai bundle carries
+# its own copies), then in the sibling skill folder (the repository layout).
+sys.path.insert(0, HERE)
+sys.path.append(os.path.join(HERE, "..", "yt-edit"))
+sys.path.append(os.path.join(HERE, "..", "yt-script"))
 from deadair import load, parse_ts  # noqa: E402  (same parser, one implementation)
 import lang  # noqa: E402
 

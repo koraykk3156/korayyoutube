@@ -17,7 +17,10 @@ ones. Matching runs on diacritic-folded text (../yt-script/lang.py), so "Iıı",
 the same cue.
 """
 import json, os, re, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-script"))
+# Shared files are looked up next to this script first (a standalone Claude.ai bundle carries
+# its own copies), then in the sibling skill folder (the repository layout).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-script"))
 import lang  # noqa: E402
 
 # Matched against lang.fold(), so the Turkish half is written without diacritics: "ııı" is "iii",

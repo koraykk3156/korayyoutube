@@ -71,7 +71,9 @@ def main():
     slide = sum(mid) / len(mid) if mid else 0
     said = {}
     if tr and os.path.exists(tr):
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-edit"))
+        # next to this script first (standalone bundle), then the sibling folder (repository)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-edit"))
         from deadair import load as load_cues
         cues = load_cues(tr)
         for c in cliffs:

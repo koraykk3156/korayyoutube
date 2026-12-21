@@ -17,7 +17,10 @@ and the title/thumbnail duplicate check compares five-letter stems, so "kanal" o
 "Kanalını" in the title count as the same word.
 """
 import json, re, sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-script"))
+# Shared files are looked up next to this script first (a standalone Claude.ai bundle carries
+# its own copies), then in the sibling skill folder (the repository layout).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-script"))
 import lang  # noqa: E402
 
 DESKTOP, MOBILE, HARD = 60, 40, 100
