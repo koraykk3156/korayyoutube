@@ -1,125 +1,128 @@
-# The YouTube agent skill
+# YouTube agent skill (Türkçe)
 
-> Turkish adaptation of [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill)
-> by Jake Schincariol (MIT). The skills and `voice.md` are translated to Turkish and the six tools
-> handle Turkish text; see the Turkish section below.
+> Jake Schincariol'un [youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill)
+> paketinin Türkçe uyarlamasıdır (MIT). Skill'ler ve `voice.md` Türkçeye çevrildi; altı araç Türkçe
+> metni tanıyor. Ayrıntılar aşağıdaki "Türkçe desteği" bölümünde.
 
-Eleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
-connect.
+Bir YouTube kanalını yürüten on bir Claude skill'i. Ücretsiz, MIT lisanslı; kayıt yok, API anahtarı
+yok, bağlanacak hiçbir şey yok.
 
-One of them writes your script off 21 hook formulas and scores the hook before you waste a take on
-it. One lints the title and the thumbnail as a single pairing, because writing them separately is
-why half of your click surface says the same thing twice. One reads your audience-retention export
-and tells you the exact second people left and what you were saying when they did. One turns a
-transcript into an edit decision list. One finds the Shorts already hiding inside a long video. One
-goes and finds what is working in your niche and ranks it by how far each video beat its own
-channel, not by how big the channel is.
+Biri senaryonuzu 21 kanca kalıbından yazar ve bir çekimi boşa harcamadan önce kancayı puanlar. Biri
+başlığı ve küçük resmi tek bir ikili olarak denetler, çünkü ayrı ayrı yazılmaları tıklanma
+yüzeyinizin yarısının aynı şeyi iki kez söylemesinin nedenidir. Biri izleyici tutma dışa aktarımınızı
+okur ve insanların tam olarak hangi saniyede ayrıldığını, o sırada ne söylediğinizi söyler. Biri bir
+dökümü kesim listesine çevirir. Biri uzun bir videonun içinde zaten saklı olan Shorts'ları bulur.
+Biri de nişinizde neyin işe yaradığını bulur ve onu kanalın büyüklüğüne göre değil, her videonun
+kendi kanalını ne kadar geçtiğine göre sıralar.
 
-**Nothing gets published until you do it.** These skills write. You upload.
+**Siz yayınlamadan hiçbir şey yayınlanmaz.** Bu skill'ler yazar. Yükleyen sizsiniz.
 
-## Install
+## Kurulum
 
-Paste this into Claude:
+Bunu Claude'a yapıştırın:
 
 ```
 https://github.com/koraykk3156/korayyoutube
 
-Install this skill, then confirm /yt-script works.
+Bu skill'i kur, sonra /yt-script'in çalıştığını doğrula.
 ```
 
-Or do it yourself, in Claude Code:
+Ya da kendiniz yapın, Claude Code'da:
 
 ```bash
 git clone https://github.com/koraykk3156/korayyoutube.git
 cp -r korayyoutube/skills/yt-* ~/.claude/skills/
 ```
 
-Or as a plugin:
+Ya da eklenti olarak:
 
 ```
 /plugin marketplace add koraykk3156/korayyoutube
 /plugin install youtube-agent
 ```
 
-Project-local instead of global: copy the same folders into your repo's `.claude/skills/`. No Claude
-Code at all? Paste any single `SKILL.md` at the top of a chat and it runs as a mode. You lose the six
-Python tools, which is most of the point of `/yt-script`, `/yt-retention` and `/yt-edit`, but the
-rest works.
+Genel değil de projeye özel kurmak için aynı klasörleri deponuzun `.claude/skills/` klasörüne
+kopyalayın. Claude Code hiç yok mu? Herhangi bir `SKILL.md` dosyasını bir sohbetin en başına
+yapıştırın, bir mod olarak çalışır. Altı Python aracını kaybedersiniz; bu, `/yt-script`,
+`/yt-retention` ve `/yt-edit` için işin büyük kısmı demek, ama geri kalanı çalışır.
 
-Then spend ten minutes on [`templates/voice.md`](templates/voice.md). Copy it to
-`~/.claude/youtube/voice.md` and fill it in, or send Claude three of your own videos and say "write
-my voice.md from these". Every skill reads that file. It matters more here than anywhere else,
-because you have to say the words out loud.
+Sonra on dakikanızı [`templates/voice.md`](templates/voice.md) dosyasına ayırın. Onu
+`~/.claude/youtube/voice.md` konumuna kopyalayıp doldurun ya da Claude'a kendi videolarınızdan üçünü
+gönderip "voice.md dosyamı bunlardan yaz" deyin. Her skill o dosyayı okur. Burada her yerden daha
+önemlidir, çünkü kelimeleri yüksek sesle söylemek zorundasınız.
 
-## The eleven
+## On bir skill
 
-| command | what it does |
+| komut | ne yapar |
 | --- | --- |
-| `/yt-script` | One idea into a script. Five hooks off [21 formulas](skills/yt-script/hooks.json), scored, then the spoken script with the retention beats marked. |
-| `/yt-package` | Title and thumbnail as one pairing, linted for truncation, duplication and vagueness. |
-| `/yt-edit` | A transcript into an edit decision list: dead air, filler cues, retakes, with timecodes. |
-| `/yt-comment` | The comment section triaged into four piles, then replies in your voice. Says which one to pin. |
-| `/yt-plan` | A week that fits the hours you actually have. One anchor, one cheap one, three Shorts. |
-| `/yt-viral` | What is working in your niche, ranked by multiple over each channel's own median. |
-| `/yt-retention` | Your retention export read properly: hook leak, the cliffs, the slide, and what to change. |
-| `/yt-shorts` | The Shorts already inside a long video, with a new first line written for each. |
-| `/yt-seo` | The description, the tags that are worth having, and the three queries this should win. |
-| `/yt-chapters` | Chapters from a transcript, validated against YouTube's own rules so they render. |
-| `/yt-audit` | The whole channel, ending in ONE fix rather than twenty. |
+| `/yt-script` | Bir fikri senaryoya çevirir. [21 kalıptan](skills/yt-script/hooks.json) beş kanca, puanlanmış; ardından izleyici tutma noktaları işaretlenmiş konuşma metni. |
+| `/yt-package` | Başlık ve küçük resim tek bir ikili olarak; kesilme, tekrar ve belirsizlik açısından denetlenir. |
+| `/yt-edit` | Bir dökümü kesim listesine çevirir: ölü boşluklar, dolgu sözler, tekrar çekimler, zaman koduyla. |
+| `/yt-comment` | Yorum bölümünü dört gruba ayırır, sonra sizin üslubunuzla cevap yazar. Hangisinin sabitleneceğini söyler. |
+| `/yt-plan` | Gerçekten ayırabildiğiniz saatlere sığan bir hafta. Bir ana video, bir kolay video, üç Short. |
+| `/yt-viral` | Nişinizde neyin işe yaradığı, her kanalın kendi ortancasının katına göre sıralı. |
+| `/yt-retention` | İzleyici tutma dışa aktarımınızı doğru okur: açılış kaybı, uçurumlar, kayma ve neyin değişeceği. |
+| `/yt-shorts` | Uzun bir videonun içinde zaten var olan Shorts'lar, her biri için yeni yazılmış bir ilk cümleyle. |
+| `/yt-seo` | Açıklama, gerçekten işe yarayan etiketler ve videonun kazanması gereken üç arama sorgusu. |
+| `/yt-chapters` | Bir dökümden bölümler, görünmeleri için YouTube'un kendi kurallarına göre doğrulanmış. |
+| `/yt-audit` | Kanalın tamamı; yirmi düzeltme yerine TEK bir düzeltmeyle biter. |
 
-## The six tools
+## Altı araç
 
-Every one of these runs on a clean Python 3 with no dependencies. They are the reason the skills are
-not just prompts.
+Hepsi ek kütüphane gerektirmeden temiz bir Python 3 üzerinde çalışır. Skill'leri sadece prompt
+olmaktan çıkaran onlardır.
 
 ```bash
-python3 skills/yt-script/hookscore.py --hook "one line"        # 5-property hook panel
-python3 skills/yt-package/title.py --title "..." --thumb "..." # title + thumbnail linter
-python3 skills/yt-edit/deadair.py transcript.srt               # edit decision list
-python3 skills/yt-chapters/chapters.py transcript.srt          # validated chapters
-python3 skills/yt-retention/retention.py retention.csv         # where they left, and why
-python3 skills/yt-viral/swipe.py collected.json --min 2.0      # outliers by own-channel multiple
+python3 skills/yt-script/hookscore.py --hook "tek satır"       # 5 özellikli kanca paneli
+python3 skills/yt-package/title.py --title "..." --thumb "..." # başlık + küçük resim denetimi
+python3 skills/yt-edit/deadair.py transcript.srt               # kesim listesi
+python3 skills/yt-chapters/chapters.py transcript.srt          # doğrulanmış bölümler
+python3 skills/yt-retention/retention.py retention.csv         # nerede ayrıldılar ve neden
+python3 skills/yt-viral/swipe.py collected.json --min 2.0      # kendi kanalının katına göre öne çıkanlar
 ```
 
-## Turkish
+## Türkçe desteği
 
-The six tools detect Turkish text and switch word lists: fillers ("ııı", "yani", "şey"), vague words,
-second-person address (including suffixes such as "-sınız", "-yorsun", "-meyin"), stakes, curiosity,
-stopwords, and a `match_tr` pattern set for each of the 21 formulas in `hooks.json`. Matching runs on
-diacritic-folded text, so input typed with or without Turkish letters behaves the same. English
-output is unchanged. The shared helper lives in `skills/yt-script/lang.py`, so install that folder
-whenever you install any of the others.
+Altı araç Türkçe metni kendiliğinden tanır ve Türkçe kelime listelerine geçer: dolgu sözler ("ııı",
+"yani", "şey"), abartılı kelimeler, izleyiciye hitap ("-sınız", "-yorsun", "-meyin" gibi ekler
+dahil), risk ve merak kelimeleri, dolgu kelimeler ve `hooks.json` içindeki 21 kalıbın her biri için
+bir `match_tr` kalıp seti. Eşleştirme Türkçe harfler sadeleştirilerek yapılır; bu yüzden Türkçe
+karakterlerle ya da karaktersiz yazılmış metin aynı sonucu verir. İngilizce çıktı değişmedi. Ortak
+yardımcı kod `skills/yt-script/lang.py` dosyasındadır; diğer klasörlerden herhangi birini kurduğunuzda
+o klasörü de kurun.
 
-The hook weights were calibrated on English and have not been recalibrated on Turkish hooks. Read a
-Turkish score as a comparison between your own drafts, not against an absolute bar.
+Kanca puanlama ağırlıkları İngilizce kancalarla ayarlandı ve Türkçe kancalarla yeniden ayarlanmadı.
+Türkçe bir puanı mutlak bir eşik olarak değil, kendi taslaklarınız arasında bir karşılaştırma olarak
+okuyun.
 
-## The fine print
+## İnce ayrıntılar
 
-The part most packs leave out.
+Çoğu paketin atladığı kısım.
 
-**It does not publish.** YouTube's Data API would allow it with your own OAuth, which makes this
-pack different from the LinkedIn and Instagram ones, where posting is not available at all. It is
-still not built here: every skill ends in a block you copy and a question — ship it, or change it?
-Anything that claims to run your channel unattended should be read with that distinction in mind.
+**Yayınlamaz.** YouTube Data API, kendi OAuth yetkinizle buna izin verirdi; bu da bu paketi, paylaşımın
+hiç mümkün olmadığı LinkedIn ve Instagram paketlerinden ayırır. Yine de burada yapılmadı: her skill
+kopyalayacağınız bir blokla ve bir soruyla biter: yayınlayalım mı, değiştirelim mi? Kanalınızı
+gözetimsiz yönettiğini iddia eden her şeyi bu ayrımı akılda tutarak okuyun.
 
-**`hookscore.py` is a heuristic, not a predictor.** The panel was built and calibrated against 74
-real short-form hooks (the first 15 seconds of auto-captions, top-8 and bottom-8 by views across
-five channels). It separates deliberately bad hooks from real ones well. It separates a given
-creator's hits from their own misses barely at all. A low score is a reason to look again; a high
-score is not a promise.
+**`hookscore.py` bir tahmin aracı değil, bir sezgisel kuraldır.** Panel, 74 gerçek kısa video kancasına
+göre kuruldu ve ayarlandı (otomatik altyazıların ilk 15 saniyesi; beş kanalda izlenmeye göre en iyi 8
+ve en kötü 8). Bilerek kötü yazılmış kancaları gerçeklerinden iyi ayırır. Bir içerik üreticisinin
+tutan videolarını tutmayanlarından neredeyse hiç ayıramaz. Düşük bir puan tekrar bakmak için bir
+nedendir; yüksek bir puan bir vaat değildir.
 
-**The formula classifier is about the words, not the result.** When `/yt-viral` says a title used
-The Statistic, that is a judgement about the title you can see, not a claim about why the video got
-its views.
+**Kalıp sınıflandırıcısı sonuçla değil, kelimelerle ilgilidir.** `/yt-viral` bir başlığın The
+Statistic kalıbını kullandığını söylediğinde bu, gördüğünüz başlık hakkında bir yargıdır; videonun
+izlenmelerini neden aldığı hakkında bir iddia değildir.
 
-**`/yt-viral` reads, it does not scrape.** Public listings only. It never logs in as you and never
-touches your credentials.
+**`/yt-viral` okur, kazımaz.** Yalnızca herkese açık listeler. Asla sizin adınıza oturum açmaz ve asla
+hesap bilgilerinize dokunmaz.
 
-**Tags barely matter** and this pack says so instead of selling you a tag generator.
+**Etiketler pek önemli değildir** ve bu paket size bir etiket üreticisi satmak yerine bunu açıkça
+söyler.
 
-**Nothing invents a number.** If a skill wants a figure it does not have, it asks you for it or
-writes the line without it.
+**Hiçbir şey sayı uydurmaz.** Bir skill'in elinde olmayan bir rakama ihtiyacı varsa onu sizden ister ya
+da cümleyi rakamsız yazar.
 
-## Licence
+## Lisans
 
-MIT. Use it, change it, ship it.
+MIT. Kullanın, değiştirin, yayınlayın. Orijinal telif notu [`LICENSE`](LICENSE) dosyasında korunmuştur.
